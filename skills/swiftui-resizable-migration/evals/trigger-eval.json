@@ -1,0 +1,22 @@
+[
+  {"query": "hey can you check my SwiftUI codebase for anything that's gonna break with the new iPhone resizable window stuff from WWDC this year? I've got a Xcode project at ~/Dev/Recipes", "should_trigger": true},
+  {"query": "My photo editor screen's toolbar has like 8 buttons crammed into one ToolbarItemGroup and I just watched the What's New in SwiftUI session - can you fix it up for the new resizable window stuff", "should_trigger": true},
+  {"query": "we support iPhone and iPad and I want it to not look broken when someone mirrors it to their Mac, go through the nav code", "should_trigger": true},
+  {"query": "iOS 27 keeps giving me weird layout bugs since I rebuilt against the new SDK, my sidebar isn't showing up right on wider iPhone windows anymore", "should_trigger": true},
+  {"query": "can you grep my project for UIScreen.main and userInterfaceIdiom and tell me what needs to change for the resizability stuff", "should_trigger": true},
+  {"query": "Client wants the iPad app to support windowing without regressions - go through LibraryView.swift and ContentView.swift", "should_trigger": true},
+  {"query": "just found out my Info.plist still has UIRequiresFullScreen set, is that gonna be a problem with the resizable window changes this year?", "should_trigger": true},
+  {"query": "our toolbar overflow behaves weird when the app window gets narrow in iPhone Mirroring, can you take a look", "should_trigger": true},
+  {"query": "read through NavigationSplitView.swift, I think our horizontalSizeClass logic might not play nice with the resizable windows thing from this year's WWDC", "should_trigger": true},
+  {"query": "quick one: does my app need any changes for the new resizable iPhone window stuff before I submit to the app store", "should_trigger": true},
+  {"query": "can you add dark mode support to my SwiftUI app", "should_trigger": false},
+  {"query": "how do I use GeometryReader to center an image in SwiftUI", "should_trigger": false},
+  {"query": "my toolbar buttons aren't showing up at all in my SwiftUI NavigationStack, I think I'm missing a placement modifier", "should_trigger": false},
+  {"query": "what's the difference between horizontalSizeClass and userInterfaceIdiom in general", "should_trigger": false},
+  {"query": "can you make my Android app responsive to different screen sizes", "should_trigger": false},
+  {"query": "resize this image to 1024x1024 for my app icon", "should_trigger": false},
+  {"query": "I want to add a Mac Catalyst target to my iOS app, what do I need to configure", "should_trigger": false},
+  {"query": "can you help me write unit tests for my SwiftUI ViewModel", "should_trigger": false},
+  {"query": "our app crashes when the user rotates the device, can you debug LandscapeView.swift", "should_trigger": false},
+  {"query": "make my SwiftUI list support pull to refresh", "should_trigger": false}
+]

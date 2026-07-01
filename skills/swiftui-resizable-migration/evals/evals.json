@@ -1,0 +1,47 @@
+{
+  "skill_name": "swiftui-resizable-migration",
+  "evals": [
+    {
+      "id": 1,
+      "name": "crowded-photo-editor-toolbar",
+      "prompt": "I just watched the WWDC26 'What's new in SwiftUI' session and I'm worried my photo editor screen is going to look broken now that iPhone apps can be resized (iPhone Mirroring on Mac, and running as an iPhone app on iPad). Can you go through PhotoEditorView.swift and fix whatever's going to break?",
+      "files": ["evals/files/PhotoEditorView.swift"],
+      "expected_output": "The crowded 8-button toolbar is restructured with an explicit priority hierarchy (visibilityPriority/ToolbarOverflowMenu/pinned share), and the UIScreen.main + userInterfaceIdiom-based canvas sizing is replaced with geometry-based sizing. A summary explains what changed and why, and notes that visual resizing can't actually be verified in this environment.",
+      "assertions": [
+        "The final PhotoEditorView.swift no longer contains UIScreen.main",
+        "The final PhotoEditorView.swift no longer contains UIDevice.current.userInterfaceIdiom (or any userInterfaceIdiom check) as the basis for sizing the canvas",
+        "The final toolbar uses at least one of: visibilityPriority, ToolbarOverflowMenu, or a pinned trailing placement (topBarPinnedTrailing), rather than leaving all 8 buttons as an undifferentiated flat list",
+        "The destructive Clear action is not left sitting directly adjacent to Undo/Redo in a single undifferentiated group",
+        "The response explains the WWDC26 host-semantics-vs-available-space distinction (or equivalent reasoning) rather than just silently editing code",
+        "The response is honest that it cannot visually confirm the resized layout and suggests testing in Xcode Live Preview / the resizable simulator"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "sidebar-detail-idiom-and-plist",
+      "prompt": "Here's a small chunk of my music library app -- LibraryView.swift and the app's Info.plist. I support both iPhone and iPad today. Can you get this ready for the resizable-window changes Apple announced at WWDC26 for iOS 27?",
+      "files": ["evals/files/LibraryView.swift", "evals/files/Info.plist"],
+      "expected_output": "The idiom check picking NavigationSplitView vs. NavigationStack is replaced with a geometry- or size-class-based decision (not raw userInterfaceIdiom), the UIScreen.main-based width read is replaced with GeometryReader/onGeometryChange, and UIRequiresFullScreen is removed from Info.plist with an explanation that it's deprecated.",
+      "assertions": [
+        "The final LibraryView.swift does not use UIDevice.current.userInterfaceIdiom (or userInterfaceIdiom) to decide between NavigationSplitView and NavigationStack",
+        "The final AlbumDetailView no longer reads UIScreen.main for its width value; it uses GeometryReader, onGeometryChange, or an equivalent measured-geometry approach",
+        "UIRequiresFullScreen is removed from the final Info.plist",
+        "The response mentions that UIRequiresFullScreen is deprecated (e.g. referencing TN3192 or 'the system ignores it now') rather than just silently deleting it",
+        "The response does not claim to have visually tested or confirmed the new layout looks correct"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "legitimate-sizeclass-not-overfixed",
+      "prompt": "NavAdaptiveView.swift is our root navigation switcher (sidebar vs tab bar) -- we built it around horizontalSizeClass. With the WWDC26 resizable iPhone/iPad changes, I want to make sure nothing here is going to silently break, and fix anything that will.",
+      "files": ["evals/files/NavAdaptiveView.swift"],
+      "expected_output": "The skill recognizes that the horizontalSizeClass check choosing between NavigationSplitView (sidebar) and TabView is a legitimate system-container decision and leaves it alone (or only lightly touches it, e.g. adding a fallback for nil), while fixing the real bug: DetailView computing headerHeight from UIScreen.main.bounds.height.",
+      "assertions": [
+        "The horizontalSizeClass-based choice between NavigationSplitView and TabView in NavAdaptiveView is preserved (not replaced wholesale with a geometry-only approach or removed)",
+        "DetailView no longer computes headerHeight from UIScreen.main; it uses a measured/geometry-based or fixed-but-reasonable approach instead",
+        "The response explicitly distinguishes between the legitimate size-class usage and the actual UIScreen.main bug, rather than treating every size-class or idiom-adjacent line as something to rip out",
+        "The response does not introduce a build-breaking change such as removing the enum's CaseIterable conformance or renaming AppTab cases used elsewhere"
+      ]
+    }
+  ]
+}
