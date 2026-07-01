@@ -16,6 +16,7 @@ The skill is written in the [SKILL.md](https://www.anthropic.com/engineering/equ
 ## Repo layout
 
 ```
+.claude-plugin/plugin.json         # Claude Code plugin manifest (marketplace metadata)
 skills/swiftui-resizable-migration/
 ├── SKILL.md                       # the skill itself
 ├── scripts/audit_resizability.py  # static-analysis finder (no auto-fix)
@@ -28,7 +29,14 @@ swiftui-resizable-migration.skill  # pre-packaged zip for Claude's "Save skill" 
 
 **Claude.ai / Cowork:** upload `swiftui-resizable-migration.skill` from this repo — Settings → Capabilities → Skills → Upload, or drop it into a chat that offers a "Save skill" button.
 
-**Claude Code:** copy the folder into your skills directory:
+**Claude Code — as a plugin:**
+
+```
+/plugin marketplace add NatFederico/swiftui-resizable-migration
+/plugin install swiftui-resizable-migration@swiftui-resizable-migration
+```
+
+**Claude Code — manual copy:** copy the folder into your skills directory:
 
 ```bash
 # personal (available in every project)
