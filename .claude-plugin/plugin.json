@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Migrates SwiftUI (and SwiftUI+UIKit) apps to work correctly as resizable windows, per the WWDC26 changes where iPhone apps become resizable in iPhone Mirroring on Mac and when running as iPhone-only apps on iPad.",
   "repository": "https://github.com/NatFederico/swiftui-resizable-migration",
+  "license": "MIT",
   "keywords": [
     "swift",
     "swiftui",
